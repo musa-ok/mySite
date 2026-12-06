@@ -67,7 +67,7 @@ export const projects = [
     tagline: "Say it in Turkish. Your Mac does it.",
     accent: "#00d4c0",
     stack: ["Python", "Gemini Live · native audio", "Swift · EventKit · AVFoundation", "Tkinter", "PyAudio", "pytest"],
-    links: [],
+    links: [gh("ares")],
     overview: [
       "A.R.E.S is a real-time voice assistant for macOS that speaks Turkish. It runs on Gemini Live with native audio, so you talk to it like a person and can cut in while it is still speaking.",
       "It does more than answer. 46 registered tools let it work with Calendar and Reminders, WhatsApp, Spotify and Music, Apple Shortcuts, Notion, mail, news and exported Apple Health data, read what is on the screen and control the system.",
