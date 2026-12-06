@@ -61,7 +61,7 @@ export default function Works({ onOpen }) {
         <div>
           <p className="text-[12px] font-medium uppercase tracking-[0.16em] text-blue-200/70">Selected work</p>
           <h2 className="mt-3 max-w-[16ch] font-serif text-[clamp(40px,6vw,80px)] leading-[0.95] tracking-[-0.015em]">
-            Twelve systems, <em>end to end.</em>
+            Thirteen systems, <em>end to end.</em>
           </h2>
         </div>
         <p className="max-w-[38ch] text-[15px] leading-relaxed text-white/60">

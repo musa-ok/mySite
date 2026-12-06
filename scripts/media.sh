@@ -3,11 +3,12 @@
 #   public/media/<slug>/video.mp4   1080p H.264, faststart (case study + hover preview)
 #   public/media/<slug>/poster.webp the designed poster frame (1600 px)
 #   public/media/<slug>/f1..f3.webp three stills from the video for the orbit rings and 3D panels
-# Usage: scripts/media.sh [source folder]   (re-run after adding or changing a video)
+# Usage: scripts/media.sh [source folder] [slug]   (re-run after adding or changing a video; a slug builds only that project)
 set -euo pipefail
 
 DEFAULT_SRC="$HOME/Projects/VIDEOISFORPROJECT'S"
 SRC="${1:-$DEFAULT_SRC}"
+ONLY="${2:-}"
 OUT="$(cd "$(dirname "$0")/.." && pwd)/public/media"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
@@ -15,6 +16,7 @@ trap 'rm -rf "$TMP"' EXIT
 # folder name in the source | slug on the site | three still times (s)
 PROJECTS=(
   "AI Requirements Analyzer|ai-ra|2.4 9.5 13.5"
+  "ARES|ares|4.2 10.5 13.8"
   "AskMyDocs|askmydocs|2.0 8.0 14.5"
   "F1 Telemetry AI|f1-telemetry|2.0 9.5 14.5"
   "Farmora Islands|farmora|2.0 9.0 15.5"
@@ -30,6 +32,7 @@ PROJECTS=(
 
 for row in "${PROJECTS[@]}"; do
   IFS="|" read -r folder slug times <<<"$row"
+  [ -n "$ONLY" ] && [ "$slug" != "$ONLY" ] && continue
   in="$SRC/$folder/brag-output"
   [ -f "$in/brag.mp4" ] || { echo "skip: no video in $in" >&2; continue; }
   dst="$OUT/$slug"

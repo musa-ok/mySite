@@ -51,7 +51,7 @@ function ringGeometry(ring) {
   return { shape: sectorPath(ring.r0, ring.r1, half), box, step: 360 / ring.count };
 }
 
-// 12 projects × 3 stills = 36 cards: 14 outside, 12 in the middle, 10 inside.
+// Every project's three stills in turn fill the 36 cards: 14 outside, 12 in the middle, 10 inside.
 function buildTiles() {
   const all = [];
   for (const frame of [1, 2, 3]) for (const p of projects) all.push({ p, frame });

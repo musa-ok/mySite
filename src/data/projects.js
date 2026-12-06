@@ -61,6 +61,30 @@ export const projects = [
     ],
   },
   {
+    slug: "ares",
+    name: "A.R.E.S",
+    category: "Turkish voice assistant for macOS",
+    tagline: "Say it in Turkish. Your Mac does it.",
+    accent: "#00d4c0",
+    stack: ["Python", "Gemini Live · native audio", "Swift · EventKit · AVFoundation", "Tkinter", "PyAudio", "pytest"],
+    links: [],
+    overview: [
+      "A.R.E.S is a real-time voice assistant for macOS that speaks Turkish. It runs on Gemini Live with native audio, so you talk to it like a person and can cut in while it is still speaking.",
+      "It does more than answer. 46 registered tools let it work with Calendar and Reminders, WhatsApp, Spotify and Music, Apple Shortcuts, Notion, mail, news and exported Apple Health data, read what is on the screen and control the system.",
+      "Hold ⌥Space anywhere to talk. It also speaks first: a morning briefing with your calendar, the weather and the news, and a heads-up before each meeting.",
+    ],
+    aboutTitle: "An assistant that acts, with you in the loop.",
+    about: [
+      "The model reads outside text all day: news, web pages, the screen. Instructions hidden in that text could try to steer it, so every risky tool waits for an on-screen approval and cancels itself after 60 seconds. That covers shell commands that change files, shutdown, emptying the trash, deleting events, WhatsApp sends, unknown sites, shortcuts and mail replies.",
+      "Audio runs through a Swift helper that uses macOS voice processing to remove A.R.E.S's own voice from the microphone. With speech playing from the speakers, the median echo drops from 855 to 95, close to a quiet room's 75, so you can interrupt it without headphones.",
+    ],
+    kpis: [
+      { value: "46", label: "Registered tools" },
+      { value: "855→95", label: "Mic echo while it speaks" },
+      { value: "60 s", label: "To approve a risky action, or it's cancelled" },
+    ],
+  },
+  {
     slug: "askmydocs",
     name: "AskMyDocs",
     category: "Private, local RAG assistant",

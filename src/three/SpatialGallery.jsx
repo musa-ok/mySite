@@ -294,10 +294,13 @@ function Panels({ onOpen }) {
     });
   }, [posters, gl]);
 
+  // two rings of screens, alternating; each ring spreads its own screens evenly, the upper one offset by half a step
+  const perRow = [Math.ceil(projects.length / 2), Math.floor(projects.length / 2)];
   return projects.map((p, i) => {
     const row = i % 2;
     const slot = Math.floor(i / 2);
-    const angle = Math.PI + (slot * Math.PI) / 3 + (row ? Math.PI / 6 : 0);
+    const step = (Math.PI * 2) / perRow[row];
+    const angle = Math.PI + slot * step + (row ? step / 2 : 0);
     return (
       <Panel
         key={p.slug}
